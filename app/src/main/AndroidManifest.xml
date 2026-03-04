@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Menu">
         <activity
-            android:name=".SecondFragment"
+            android:name=".DetailSongActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"

@@ -23,10 +23,13 @@ public class MainActivity extends AppCompatActivity {
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Jemztify");
+        }
 
         TabLayout tabLayout = findViewById(R.id.tab_layout);
-        tabLayout.addTab(tabLayout.newTab().setText("Tab 1"));
-        tabLayout.addTab(tabLayout.newTab().setText("Tab 2"));
+        tabLayout.addTab(tabLayout.newTab().setText("Home"));
+        tabLayout.addTab(tabLayout.newTab().setText("Your Library"));
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
 
         final ViewPager viewPager = findViewById(R.id.pager);
@@ -63,13 +66,13 @@ public class MainActivity extends AppCompatActivity {
         int itemId = item.getItemId();
 
         if (itemId == R.id.action_menu1) {
-            Toast.makeText(this, "Menu1", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
             return true;
         } else if (itemId == R.id.action_menu2) {
-            Toast.makeText(this, "Menu2", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Profile", Toast.LENGTH_SHORT).show();
             return true;
         } else if (itemId == R.id.action_menu3) {
-            Toast.makeText(this, "Menu3", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "About", Toast.LENGTH_SHORT).show();
             return true;
         } else {
             return super.onOptionsItemSelected(item);

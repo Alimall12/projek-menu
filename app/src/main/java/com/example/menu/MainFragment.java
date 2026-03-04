@@ -1,64 +1,48 @@
 package com.example.menu;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link MainFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class MainFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
-
     public MainFragment() {
-        // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment MainFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static MainFragment newInstance(String param1, String param2) {
-        MainFragment fragment = new MainFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
+    @Nullable
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_main, container, false);
 
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_main, container, false);
+        RecyclerView rvRecentlyPlayed = view.findViewById(R.id.rv_recently_played);
+        rvRecentlyPlayed.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        List<Song> songs = new ArrayList<>();
+
+        // --- CONTOH MENAMBAHKAN LAGU BARU DAN COVER ALBUM ---
+        // Parameter: (Judul, Artis, ID Gambar Cover, ID File Musik)
+        
+        // 1. Lagu dengan gambar custom (Pastikan gambar 'album_cover_1' ada di res/drawable)
+        // songs.add(new Song("Nama Lagu Baru", "Nama Artis", R.drawable.album_cover_1, R.raw.nama_lagu_1));
+
+        // 2. Dummy data menggunakan resource default bawaan Android
+        songs.add(new Song("Neu Roses", "Daniel Caesar", R.drawable.daniel_caesar, R.raw.neu_roses));
+        songs.add(new Song("2112", "Reality Club", R.drawable.reality_club, R.raw.rc2112));
+        songs.add(new Song("Folded", "Kehlani", R.drawable.kehlani, R.raw.folded));
+        songs.add(new Song("One of The Girls", "The Weeknd, JENNIE, Lily Rose", R.drawable.theweeknd, R.raw.one_of_the_girls));
+
+
+        SongAdapter adapter = new SongAdapter(songs);
+        rvRecentlyPlayed.setAdapter(adapter);
+
+        return view;
     }
 }
