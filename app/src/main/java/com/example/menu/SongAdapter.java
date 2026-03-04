@@ -32,11 +32,8 @@ public class SongAdapter extends RecyclerView.Adapter<SongAdapter.SongViewHolder
         holder.ivCover.setImageResource(song.getImageResId());
 
         holder.itemView.setOnClickListener(v -> {
+            SongManager.getInstance().setCurrentIndex(position);
             Intent intent = new Intent(v.getContext(), DetailSongActivity.class);
-            intent.putExtra("song_title", song.getTitle());
-            intent.putExtra("song_artist", song.getArtist());
-            intent.putExtra("song_image", song.getImageResId());
-            intent.putExtra("song_id", song.getSongResId());
             v.getContext().startActivity(intent);
         });
     }
