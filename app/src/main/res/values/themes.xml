@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base theme: TANPA ActionBar -->
+    <style name="Base.Theme.Menu" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Warna boleh diatur, tapi toolbar akan diatur manual -->
+    </style>
+
+    <!-- Theme utama yang dipanggil Manifest -->
+    <style name="Theme.Menu" parent="Base.Theme.Menu" />
+
+</resources>

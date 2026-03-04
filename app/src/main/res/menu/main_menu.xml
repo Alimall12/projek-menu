@@ -1,0 +1,19 @@
+<!-- File: app/src/main/res/menu/main_menu.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_menu1"
+        android:title="menu 1"
+        app:showAsAction="always"
+        android:icon="@drawable/ic_action_name" />
+
+    <item
+        android:id="@+id/action_menu2"
+        android:title="menu 2"/>
+
+    <item
+        android:id="@+id/action_menu3"
+        android:title="menu 3"/>
+
+</menu>
