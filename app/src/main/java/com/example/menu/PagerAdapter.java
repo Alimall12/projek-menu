@@ -6,16 +6,11 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 
 public class PagerAdapter extends FragmentStatePagerAdapter {
-    int numTab;
-
-    public PagerAdapter(@NonNull FragmentManager fm) {
-        super(fm);
-    }
+    private int numTab;
 
     public PagerAdapter(@NonNull FragmentManager fm, int numTab) {
-        super(fm);
+        super(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
         this.numTab = numTab;
-
     }
 
     @NonNull
@@ -25,15 +20,16 @@ public class PagerAdapter extends FragmentStatePagerAdapter {
             case 0:
                 return new MainFragment();
             case 1:
-                return new SecondFragment();
+                return new PlaylistFragment();
+            case 2:
+                return new ProfileFragment();
             default:
-                return null;
+                return new MainFragment();
         }
     }
 
     @Override
     public int getCount() {
         return numTab;
-
     }
 }
